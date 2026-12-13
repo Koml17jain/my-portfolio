@@ -1,0 +1,83 @@
+
+.about-section {
+    background: linear-gradient(
+        180deg,
+        var(--bg),
+        var(--surface),
+        var(--bg)
+    );
+}
+
+
+
+.about-glow {
+    position: absolute;
+    top: 20%;
+    right: -150px;
+    width: 350px;
+    height: 350px;
+    background: rgba(168, 85, 247, 0.08);
+    filter: blur(120px);
+    pointer-events: none;
+}
+
+.about-content {
+    animation: aboutFadeUp 0.8s ease-out both;
+}
+
+.about-card {
+    padding: 28px;
+    min-height: 200px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        background 0.3s ease;
+}
+
+.about-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent-border);
+    background: var(--surface-hover);
+}
+
+.about-tag {
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 13px;
+    transition: all 0.3s ease;
+}
+
+.about-tag:hover {
+    color: var(--accent-light);
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+}
+
+@keyframes aboutFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-content {
+        animation: none;
+    }
+
+    .about-card,
+    .about-tag {
+        transition: none;
+    }
+}

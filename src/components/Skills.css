@@ -1,0 +1,350 @@
+
+/* ==============================
+   SECTION
+================================= */
+
+.skills-section {
+    position: relative;
+    background: var(--bg);
+    isolation: isolate;
+}
+
+.skills-glow {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    filter: blur(130px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.skills-glow-one {
+    top: 10%;
+    left: -200px;
+    background: rgba(168, 85, 247, 0.13);
+    animation: glowFloat 8s ease-in-out infinite alternate;
+}
+
+.skills-glow-two {
+    right: -200px;
+    bottom: 5%;
+    background: rgba(99, 102, 241, 0.12);
+    animation: glowFloat 10s ease-in-out infinite alternate-reverse;
+}
+
+.skills-heading {
+    animation: fadeUp 0.8s ease both;
+}
+
+/* ==============================
+   FILTER BUTTONS
+================================= */
+
+.skill-filter {
+    padding: 10px 18px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.skill-filter:hover {
+    color: var(--accent-light);
+    border-color: var(--accent-border);
+    transform: translateY(-2px);
+}
+
+.skill-filter.active {
+    color: white;
+    border-color: transparent;
+    background: linear-gradient(
+        100deg,
+        var(--accent),
+        var(--accent-blue)
+    );
+    box-shadow: 0 5px 20px rgba(147, 51, 234, 0.25);
+}
+
+/* ==============================
+   SKILL CARDS
+================================= */
+
+.skill-card {
+    position: relative;
+    overflow: hidden;
+    padding: 24px;
+    min-height: 220px;
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+
+    animation: cardReveal 0.6s ease both;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+.skill-card::before {
+    content: "";
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 200px;
+    height: 200px;
+
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0;
+    filter: blur(90px);
+
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-border);
+    box-shadow: 0 12px 35px rgba(147, 51, 234, 0.10);
+}
+
+.skill-card:hover::before {
+    opacity: 0.2;
+}
+
+/* ==============================
+   CARD ICON
+================================= */
+
+.skill-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    border: 1px solid var(--accent-border);
+    border-radius: 11px;
+
+    color: var(--accent-light);
+    background: var(--accent-soft);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.skill-card:hover .skill-icon {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 18px rgba(168, 85, 247, 0.2);
+}
+
+/* ==============================
+   CARD NUMBER
+================================= */
+
+.skill-number {
+    color: var(--muted);
+    opacity: 0.4;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -1px;
+
+    transition: all 0.3s ease;
+}
+
+.skill-card:hover .skill-number {
+    color: var(--accent-light);
+    opacity: 0.8;
+}
+
+/* ==============================
+   TECHNOLOGY BADGES
+================================= */
+
+.skill-badge {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 7px 11px;
+
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    background: var(--bg);
+    color: var(--muted);
+
+    font-size: 12px;
+    font-weight: 500;
+
+    transition:
+        color 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.skill-badge:hover {
+    color: var(--accent-light);
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+    transform: translateY(-2px);
+}
+
+/* ==============================
+   CARD BOTTOM LINE
+================================= */
+
+.skill-card-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 0;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        var(--accent),
+        var(--accent-blue)
+    );
+
+    transition: width 0.4s ease;
+}
+
+.skill-card:hover .skill-card-line {
+    width: 100%;
+}
+
+/* ==============================
+   CARD ARROW
+================================= */
+
+.skill-arrow {
+    position: absolute;
+    top: 27px;
+    right: 65px;
+
+    color: var(--accent-light);
+    opacity: 0;
+
+    transform: translate(-5px, 5px);
+    transition: all 0.3s ease;
+}
+
+.skill-card:hover .skill-arrow {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+/* ==============================
+   FOOTER HIGHLIGHT
+================================= */
+
+.skills-footer {
+    border: 1px solid var(--accent-border);
+
+    background: linear-gradient(
+        110deg,
+        var(--accent-soft),
+        var(--surface)
+    );
+
+    transition: border-color 0.3s ease;
+}
+
+.skills-footer:hover {
+    border-color: var(--accent-light);
+}
+
+/* ==============================
+   ANIMATIONS
+================================= */
+
+@keyframes cardReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes glowFloat {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(50px, 35px);
+    }
+}
+
+/* ==============================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 640px) {
+    .skill-card {
+        padding: 22px;
+        min-height: auto;
+    }
+
+    .skill-number {
+        font-size: 21px;
+    }
+
+    .skill-arrow {
+        display: none;
+    }
+
+    .skill-filter {
+        padding: 9px 14px;
+        font-size: 12px;
+    }
+}
+
+/* ==============================
+   ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .skills-heading,
+    .skill-card,
+    .skills-glow {
+        animation: none;
+    }
+
+    .skill-card,
+    .skill-icon,
+    .skill-badge,
+    .skill-filter,
+    .skill-card-line,
+    .skill-arrow {
+        transition: none;
+    }
+}
