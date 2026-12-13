@@ -2,7 +2,7 @@
 
 A modern, responsive personal portfolio built with **React, TypeScript, Vite, and Tailwind CSS**. It showcases my professional experience, technical skills, projects, and journey as a Full Stack Engineer.
 
-🌐 Live Website: my-portfolio-rose-rho-91.vercel.app
+🌐 **Live Portfolio:** [Visit My Portfolio](https://my-portfolio-rose-rho-91.vercel.app/)
  
 ## ✨ Features
 
