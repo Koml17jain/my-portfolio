@@ -6,7 +6,6 @@ import {
     Database,
     Cloud,
     Layers,
-    ArrowUpRight,
     Sparkles,
 } from "lucide-react";
 import "./Skills.css";

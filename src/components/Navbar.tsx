@@ -1,5 +1,5 @@
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Moon, Sun, Menu, X, ArrowUpRight } from "lucide-react";
 import "./Navbar.css";
 
@@ -10,10 +10,7 @@ interface NavbarProps {
 
 export function Navbar({ theme, toggleTheme }: NavbarProps) {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const [isVisible, setIsVisible] = useState(true);
     const [hasScrolled, setHasScrolled] = useState(false);
-
-    const lastScrollY = useRef(0);
 
     const navLinks = [
         { name: "Home", href: "#home" },
