@@ -7,6 +7,7 @@ import { Skills } from "./components/Skills";
 import { Projects } from "./components/Projects";
 import { Experience } from "./components/Experience";
 import { Contact } from "./components/Contact";
+import { EngineeringImpact } from "./components/EngineeringImpact";
 
 function App() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
@@ -24,6 +25,7 @@ function App() {
     >
       <Navbar theme={theme} toggleTheme={toggleTheme} />
       <Hero />
+      <EngineeringImpact />
       <About />
       <Skills />
       <Projects />
