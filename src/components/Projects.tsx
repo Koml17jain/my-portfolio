@@ -1,6 +1,6 @@
-
 import {
     ArrowUpRight,
+    TrendingUp,
     ExternalLink,
     BookOpen,
     Workflow,
@@ -10,9 +10,7 @@ import {
     Layers3,
     Container,
     ShieldCheck,
-
     GitBranch,
-
     Boxes,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -30,6 +28,7 @@ interface FeaturedProject {
     icon: LucideIcon;
     accent: string;
     website?: string;
+    linkLabel?: string;
 }
 
 interface GithubProject {
@@ -168,6 +167,33 @@ const featuredProjects: FeaturedProject[] = [
         icon: Plane,
         accent: "cyan",
     },
+    {
+        number: "06",
+        title: "Mini Morning Brief",
+        category: "Personal Project · Stock Analytics",
+        description:
+            "A watchlist dashboard that turns daily prices for eight fictional stocks into short, factual market briefs.",
+        contribution:
+            "Built the dashboard, API and Python importer. Wrote and tested the rules for price moves, volume spikes and 20-day highs and lows.",
+        technologies: [
+            "Next.js",
+            "TypeScript",
+            "NestJS",
+            "PostgreSQL",
+            "Python",
+            "Docker",
+        ],
+        features: [
+            "Watchlist and historical briefs",
+            "21-session price charts",
+            "Flags ranked by severity",
+            "CSV validation and duplicate detection",
+        ],
+        icon: TrendingUp,
+        accent: "purple",
+        website: "https://mini-morning-brief-peach.vercel.app/",
+        linkLabel: "Live Demo",
+    },
 ];
 
 const githubProjects: GithubProject[] = [
@@ -288,9 +314,9 @@ function FeaturedProjectCard({
                         href={project.website}
                         target="_blank"
                         rel="noreferrer"
-                        aria-label={`Visit ${project.title}`}
+                        aria-label={`${project.linkLabel ?? "Visit Website"} — ${project.title}`}
                     >
-                        Visit Website
+                        {project.linkLabel ?? "Visit Website"}
                         <ArrowUpRight size={17} />
                     </a>
                 )}
@@ -377,10 +403,10 @@ export function Projects() {
 
                 <div className="projects-group-heading">
                     <div>
-                        <span className="projects-overline">01 / PROFESSIONAL WORK</span>
+                        <span className="projects-overline">01 / SELECTED WORK</span>
                         <h3>Products & Platforms</h3>
                     </div>
-                    <span className="projects-count">05 Projects</span>
+                    <span className="projects-count">{String(featuredProjects.length).padStart(2, "0")} Projects</span>
                 </div>
 
                 <div className="featured-projects-grid">
@@ -397,7 +423,7 @@ export function Projects() {
                         <span className="projects-overline">02 / ENGINEERING & OPEN SOURCE</span>
                         <h3>Backend & Architecture</h3>
                     </div>
-                    <span className="projects-count">03 Repositories</span>
+                    <span className="projects-count">{String(githubProjects.length).padStart(2, "0")} Repositories</span>
                 </div>
 
                 <div className="github-projects-grid">
